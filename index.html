@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛阳理工学院 - 新生实用生活指南</title>
+    <style>
+        /* 基础样式与手机适配 */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f5f7fa; color: #333; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* 1. 主题介绍区块 */
+        .header { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #1e5799 0%, #2989d8 100%); color: white; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 28px; margin-bottom: 15px; letter-spacing: 1px; }
+        .header p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        
+        /* 2. 图文卡片区块 */
+        .section-title { font-size: 22px; text-align: center; margin: 30px 0 20px; color: #1e5799; font-weight: bold; }
+        .card-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); width: 100%; max-width: 300px; cursor: pointer; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 180px; object-fit: cover; display: block; background-color: #ddd; }
+        .card-content { padding: 15px; }
+        .card-content h3 { margin-bottom: 10px; color: #333; }
+        .card-content p { font-size: 14px; color: #666; }
+        .card-more { display: none; padding-top: 10px; margin-top: 10px; border-top: 1px dashed #ccc; font-size: 13px; color: #555; }
+        .card.active .card-more { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* 3. 安排建议区块 (时间轴) */
+        .timeline { background: white; padding: 20px 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-top: 20px; }
+        .timeline-item { position: relative; padding-left: 30px; margin-bottom: 20px; border-left: 2px solid #2989d8; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #2989d8; }
+        .timeline-item h4 { color: #1e5799; margin-bottom: 5px; }
+        
+        /* 底部声明 (比赛要求) */
+        .footer { text-align: center; margin-top: 40px; padding: 20px; font-size: 12px; color: #999; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 区块一：主题介绍 -->
+    <header class="header">
+        <h1>洛阳理工学院 - 新生全景指南</h1>
+        <p>洛阳理工学院共分三个校区（开元、王城、九都），各有特色。本文为你导航三大校区，一图看懂怎么逛！</p >
+    </header>
+
+    <!-- 区块二：图文推荐卡片 -->
+    <h2 class="section-title">📍 三大校区图文导览（点击卡片展开）</h2>
+    <div class="card-grid">
+        <!-- 卡片 1：开元校区 -->
+        <div class="card" onclick="toggleCard(this)">
+            <!-- 请将下面的 src 替换为你保存的地图图片路径 -->
+            < img src="kaiyuan.jpg" alt="开元校区地图">
+            <div class="card-content">
+                <h3>开元校区（主校区）</h3>
+                <p>核心地标：九九广场、大明湖、东/西田径场。</p >
+                <!-- 展开详情 -->
+                <div class="card-more">
+                    <strong>新生指南：</strong>面积最大、设施最全。商业街、图书馆一应俱全。报到请看清是在璞苑还是璎苑，别走错啦！南门仿汉风格建筑最具古韵。
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片 2：王城校区 -->
+        <div class="card" onclick="toggleCard(this)">
+            < img src="wangcheng.jpg" alt="王城校区地图">
+            <div class="card-content">
+                <h3>王城校区</h3>
+                <p>核心地标：镜月湖、鼎元广场、致实书院。</p >
+                <div class="card-more">
+                    <strong>新生指南：</strong>充满理工科气息，机械、材料等学院聚集地。闲暇时去“洛理5A级景区”镜月湖畔散步，秋天银杏林非常出片。
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片 3：九都校区 -->
+        <div class="card" onclick="toggleCard(this)">
+            < img src="jiudu.jpg" alt="九都校区地图">
+            <div class="card-content">
+                <h3>九都校区</h3>
+                <p>核心地标：翰墨广场、涂鸦操场、蘑菇亭。</p >
+                <div class="card-more">
+                    <strong>新生指南：</strong>艺术设计学院所在地。校区小巧精致，涂鸦操场视觉冲击力强，蘑菇亭冬暖夏凉，是艺术生写生的绝佳地点。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 区块三：可执行安排建议 -->
+    <h2 class="section-title">⏱️ 洛理特种兵打卡路线（一日游建议）</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h4>09:00 - 11:30 | 王城校区</h4>
+            <p>从北大门进入，打卡鼎元广场，漫步镜月湖畔，感受理工科的严谨与开阔。</p >
+        </div>
+        <div class="timeline-item">
+            <h4>12:00 - 15:00 | 开元校区</h4>
+            <p>打车或乘公交至开元校区。在子衿餐厅用餐后，前往九九广场看图书馆，去太学广场感受历史文脉。</p >
+        </div>
+        <div class="timeline-item">
+            <h4>15:30 - 17:30 | 九都校区</h4>
+            <p>前往九都校区，去涂鸦操场拍照打卡，在翰墨广场感受艺术氛围，完美结束行程。</p >
+        </div>
+    </div>
+
+    <!-- 底部声明 -->
+    <footer class="footer">
+        <p>图片素材来源：洛阳理工学院官网及官方公众号 | 本页面由AI辅助生成，仅供比赛展示使用</p >
+    </footer>
+</div>
+
+<!-- 交互脚本：点击卡片展开详情 -->
+<script>
+    function toggleCard(element) {
+        // 切换当前卡片的激活状态
+        element.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
